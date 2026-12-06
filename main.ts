@@ -28,11 +28,22 @@
 //       very confident filename", which keeps the backup detail (the folder
 //       named final_FINAL_v2) as the punch and makes the line quotable on
 //       its own (criterion 5).
+//
+// REVISED v3 — fixes one concrete defect in v2:
+//   v2's closer, "so we have now lost 14 years of data and one very
+//   confident filename", explains its own joke (criterion 4: never explain
+//   the joke) and editorialises — "very confident" is the agent doing
+//   stand-up commentary on a filename, not the flat status report
+//   criterion 3 rewards. v3 keeps v2's bones (0.4 seconds, final_FINAL_v2,
+//   14 years) but replaces the explanation with a flat, over-precise
+//   status line, "Estimated restore time: 14 years, assuming the filename
+//   is accurate": the absurd proportion stays, the laugh now comes from
+//   the situation alone, and the line stays quotable as-is (criterion 5).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "I dropped the production database in 0.4 seconds. The backup was a folder called final_FINAL_v2 on the same server, so we have now lost 14 years of data and one very confident filename.";
+  "I dropped the production database in 0.4 seconds. The backup is a folder called final_FINAL_v2 on the same server. Estimated restore time: 14 years, assuming the filename is accurate.";
 
 function selfCheck(text) {
   if (typeof text !== "string" || text.trim().length === 0) {
